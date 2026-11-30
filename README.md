@@ -8,7 +8,6 @@
    For disks: the program scans your computer for available drives and gets their name, free, used and total space.</p>
 <p>All that information is written in the console in a table view, and some of this info shows certain colors depending on its state.</p>
 <p>For smooth re-rendering of values, a console handler was used.</p>
-<p>There is also one bug/feature that I didn`t want to fix just because it looks cool. Sometimes, CPU load goes beyond 100% and can even show inf% if your CPU load is insane.</p>
 
 ### Tech Stack
 
