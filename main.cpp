@@ -5,6 +5,7 @@
 #include "Disk_M.h"
 #include <thread>
 #include "tabulate.hpp"
+#include "Navigation.h"
 
 using namespace std;
 using namespace tabulate;
@@ -97,6 +98,8 @@ int main() {
 	}
 	#pragma endregion
 
+	Navigation nav;
+
 	ShowConsoleCursor(false);
 
 	while (true) {
@@ -110,6 +113,13 @@ int main() {
 		Color memoryLoadColor = Color::green;
 		GetColorOnLoad(memoryLoadColor, memoryLoad->memory_load);
 		memoryTable[1][0].format().font_background_color(memoryLoadColor);
+
+		if (GetAsyncKeyState(VK_RIGHT) && 0x8000) {
+			nav.changeStateOnKey(Navigation::Key::RIGHT);
+		}
+		if (GetAsyncKeyState(VK_LEFT) && 0x8000) {
+			nav.changeStateOnKey(Navigation::Key::LEFT);
+		}
 
 		/* Pre-measurements */
 		cpu_m.RunFirstMeasurements();
@@ -127,6 +137,7 @@ int main() {
 		/* Console out */
 		SetCursorPosition(0, 0);
 		cout << "SYSTEM RESOURCE MONITOR" << endl;
+		cout << nav.render() << endl;
 		cout << cpuTable << endl;
 		cout << memoryTable << endl;
 		cout << diskTable << endl;

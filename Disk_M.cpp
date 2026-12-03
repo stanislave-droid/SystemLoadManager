@@ -57,13 +57,23 @@ void Disk_M::BytesToGB(unsigned long long bytes, unsigned long long& gb)
 
 void Disk_M::wstringToString(const std::wstring& wstr, std::string& str)
 {
+	
 	if (wstr.empty()) {
 		str.clear();
 		return;
 	}
 
-	std::wstring_convert<std::codecvt_utf8<wchar_t>> converter;
-	str = converter.to_bytes(wstr);
+	int size = WideCharToMultiByte(CP_UTF8, 0, wstr.data(), static_cast<int>(wstr.size()), nullptr, 0, nullptr, nullptr);
+
+	if (size <= 0) {
+		str = "";
+	}
+
+	std::string s(size, '\0');
+
+	WideCharToMultiByte(CP_UTF8, 0, wstr.data(), static_cast<int>(wstr.size()), s.data(), size, nullptr, nullptr);
+
+	str = s;
 }
 
 Disk_M::Disk_M()
