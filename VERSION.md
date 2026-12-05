@@ -4,7 +4,7 @@
 
 ### added
 
-- New class `Navigation` for navigation menu
+- New class `Navigation` for navigation menu with 2 functions: `changeStateOnKey` to change menu on pressed key and `render` to return fully created table.
 - Console out of navigation menus table
 - Detection of `VK_RIGHT` and `VK_LEFT` to switch navigation menu
 
@@ -25,6 +25,15 @@
 ## 04.11.2026
 
 Created App.
+
+### added
+
+- Classes `Disk_M`, `Memory_M`, `CPU_M` and first functions.
+- `CPU_M`: main functions: `RunFirstMeasurements`, `RunSecondMeasurements`,
+  secondary functions: `FileTimeToInt64`, `GetMeasurements`, `CalculateCPULoad`, `RoundToDecimal`, `GetCPUCoresCount`, `GetCPUBaseSpeed`. As well as structures and variables: struct `CPULoad`, `Measurement`, and vars `firstMeasurement`, `secondMeasurement`, and main variable `cpuLoad`
+- `Memory_M`: main functions: `RunMemoryMeasurements`, secondary functions: `GetMemoryLoad`, `GetAvailableMemory`, as well as structure `MemoryLoad`, and variables: `memStatusEx`, `memoryLoad`
+- `Disk_M`: Launches measurements from its constructor, secondary functions: `wstringToString`, `BytesToGB`, `GetDiskInfo`, `GetDiskCount`, and structure `DiskInfo` + 2 variables: `disksInfo` and `drives`
+- Putted those features together in main file, paired with interface + tables from `tabulate`
 
 README.md:
 
