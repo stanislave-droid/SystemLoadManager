@@ -25,12 +25,13 @@
 
 ```
 /
-├──CPU_M         # CPU monitor class, gets info about CPU
-├──Memory_M      # Memory monitor class, gets info about ram usage
-├──Disk_M        # Disk monitor class, gets info about disk fulfield
-├──Navigation    # Navigation class for nav bar with tab switching mechanism
-├──main          # Main startup file
-├──tabulate      # Open source library for tables in the console
+├──CPU_M                   # CPU monitor class, gets info about CPU
+├──Memory_M                # Memory monitor class, gets info about ram usage
+├──Disk_M                  # Disk monitor class, gets info about disk fulfield
+├──Navigation              # Navigation class for nav bar with tab switching mechanism
+├──MeasurementsSwitcher    # MeasurementsSwitcher classes to control multi tab measurements
+├──main                    # Main startup file
+├──tabulate                # Open source library for tables in the console
 ```
 
 ### Delivered Info

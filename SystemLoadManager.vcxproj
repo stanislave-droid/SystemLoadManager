@@ -128,12 +128,14 @@
     <ClCompile Include="CPU_M.cpp" />
     <ClCompile Include="Disk_M.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="MeasurementsSwitcher.cpp" />
     <ClCompile Include="Memory_M.cpp" />
     <ClCompile Include="Navigation.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CPU_M.h" />
     <ClInclude Include="Disk_M.h" />
+    <ClInclude Include="MeasurementsSwitcher.h" />
     <ClInclude Include="Memory_M.h" />
     <ClInclude Include="Navigation.h" />
   </ItemGroup>

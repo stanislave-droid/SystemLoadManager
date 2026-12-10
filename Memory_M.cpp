@@ -1,7 +1,5 @@
 #include "Memory_M.h"
 
-
-
 Memory_M::Memory_M()
 {
 	this->memoryLoad = std::make_shared<MemoryLoad>();

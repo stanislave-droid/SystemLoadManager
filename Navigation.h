@@ -22,6 +22,7 @@ public:
 	};
 
 	int currentMenu = (int)MENU::BASE;
+	bool isChanging = false;
 
 	Navigation();
 	void changeStateOnKey(Key key);

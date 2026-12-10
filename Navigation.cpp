@@ -10,14 +10,17 @@ Navigation::Navigation()
 
 void Navigation::changeStateOnKey(Key key)
 {
+	int prevCurrentMenu = currentMenu;
 	if (key == Key::RIGHT && currentMenu < MENUS.size() - 1)  currentMenu++;
 	if (key == Key::LEFT && currentMenu > 0) currentMenu--;
 
-
-	for (int i = 0; i < MENUS.size(); i++) {
-		NavigationTable[0][i].format().font_background_color(tabulate::Color::black);
+	if (prevCurrentMenu != currentMenu) {
+		for (int i = 0; i < MENUS.size(); i++) {
+			NavigationTable[0][i].format().font_background_color(tabulate::Color::black);
+		}
+		NavigationTable[0][currentMenu].format().font_background_color(tabulate::Color::blue);
+		isChanging = true;
 	}
-	NavigationTable[0][currentMenu].format().font_background_color(tabulate::Color::blue);
 }
 
 tabulate::Table Navigation::render()
