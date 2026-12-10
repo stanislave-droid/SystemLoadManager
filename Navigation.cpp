@@ -1,5 +1,13 @@
 #include "Navigation.h"
 
+void Navigation::updateNavigation()
+{
+	for (int i = 0; i < MENUS.size(); i++) {
+		NavigationTable[0][i].format().font_background_color(tabulate::Color::black);
+	}
+	NavigationTable[0][currentMenu].format().font_background_color(tabulate::Color::blue);
+}
+
 Navigation::Navigation()
 {
 	NavigationTable.add_row(tabulate::Table::Row_t(MENUS.begin(), MENUS.end()));
@@ -15,10 +23,7 @@ void Navigation::changeStateOnKey(Key key)
 	if (key == Key::LEFT && currentMenu > 0) currentMenu--;
 
 	if (prevCurrentMenu != currentMenu) {
-		for (int i = 0; i < MENUS.size(); i++) {
-			NavigationTable[0][i].format().font_background_color(tabulate::Color::black);
-		}
-		NavigationTable[0][currentMenu].format().font_background_color(tabulate::Color::blue);
+		updateNavigation();
 		isChanging = true;
 	}
 }

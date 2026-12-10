@@ -96,3 +96,29 @@ void BASE::finalMeasurements()
 }
 
 #pragma endregion
+
+#pragma region CPU
+
+void CPU::preload()
+{
+	return;
+}
+
+void CPU::staticMeasurements()
+{
+}
+
+void CPU::preMeasurements()
+{
+}
+
+void CPU::finalMeasurements()
+{
+}
+
+void CPU::render()
+{
+	cout << "CPU page" << endl;
+}
+
+#pragma endregion

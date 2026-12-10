@@ -4,6 +4,7 @@
 #include <thread>
 #include "tabulate.hpp"
 #include "Navigation.h"
+#include <array>
 
 using namespace std;
 using namespace tabulate;
@@ -57,7 +58,13 @@ int main() {
 #pragma region preload
 
 	BASE BASE_M;
-	BASE_M.preload();
+	CPU CPU_M;
+
+	array<MeasurementsSwitcher*, 4> MSArray = { &BASE_M, &CPU_M, &CPU_M, &CPU_M };
+
+	for (const auto ms : MSArray) {
+		ms->preload();
+	}
 
 	Navigation nav;
 
@@ -73,40 +80,23 @@ int main() {
 			nav.changeStateOnKey(Navigation::Key::LEFT);
 		}
 
-		/* Static measurements */
-		switch ((Navigation::MENU)nav.currentMenu) {
-		case Navigation::MENU::BASE:
-			BASE_M.staticMeasurements();
-			break;
-		case Navigation::MENU::CPU:
-			break;
-		default:
-			break;
+		if (nav.currentMenu > MSArray.size() - 1 || nav.currentMenu < 0) {
+			cerr << "Invalid currentMenu value." << endl;
+			nav.currentMenu = 0;
+			nav.updateNavigation();
+			Sleep(1000);
 		}
 
+		/* Static measurements */
+		MSArray.at(nav.currentMenu)->staticMeasurements();
+
 		/* Pre-measurements */
-		switch ((Navigation::MENU)nav.currentMenu) {
-		case Navigation::MENU::BASE:
-			BASE_M.preMeasurements();
-			break;
-		case Navigation::MENU::CPU:
-			break;
-		default:
-			break;
-		}
+		MSArray.at(nav.currentMenu)->preMeasurements();
 
 		Sleep(300);
 
 		/* Final measurements */
-		switch ((Navigation::MENU)nav.currentMenu) {
-		case Navigation::MENU::BASE:
-			BASE_M.finalMeasurements();
-			break;
-		case Navigation::MENU::CPU:
-			break;
-		default:
-			break;
-		}
+		MSArray.at(nav.currentMenu)->finalMeasurements();
 
 		/* Console out */
 		if (nav.isChanging) {
@@ -123,7 +113,7 @@ int main() {
 			BASE_M.render();
 			break;
 		case Navigation::MENU::CPU:
-			cout << "CPU page" << endl;
+			CPU_M.render();
 			break;
 		default: 
 			cout << "This page doesn`t exist." << endl;

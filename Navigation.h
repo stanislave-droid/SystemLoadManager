@@ -9,6 +9,7 @@ class Navigation
 private:
 	const std::vector<std::string> MENUS = { "BASE" ,"CPU", "MEMORY", "DISK" };
 	tabulate::Table NavigationTable;
+
 public:
 	enum class MENU {
 		BASE,
@@ -25,6 +26,7 @@ public:
 	bool isChanging = false;
 
 	Navigation();
+	void updateNavigation();
 	void changeStateOnKey(Key key);
 	tabulate::Table render();
 };

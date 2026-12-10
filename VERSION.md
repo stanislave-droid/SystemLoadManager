@@ -8,12 +8,14 @@
 - Console out of navigation menus table
 - Detection of `VK_RIGHT` and `VK_LEFT` to switch navigation menu
 - New architecture for multiTab processing, using `switch` and new classes structure with abstract class `MeasurementsSwitcher` to make easier add new tabs or change previous, now to create new tab you can just create new class from abstract and fill up neaded functions + add new enum type and add this new tab to the switches.
+- Added new function to the `Navigation` called `updateNavigation` to easier update the values
 
 ### updated
 
 - All preload resources transported to that new class `BASE`
 - Added `bool isChanging` to the function `changeStateOnKey` and rewrote it to be safier and more efficient. That variable changes from the main file after render is complete
 - Updated readme, added `MeasurementsSwitcher` class description
+- The way in main file uses `MeasurementsSwitcher` classes, from `switch` to the `std::array` and direct access, except rendering for better flexibility
 
 ### fixed
 

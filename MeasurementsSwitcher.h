@@ -23,7 +23,7 @@ public:
 	virtual ~MeasurementsSwitcher() = default;
 };
 
-class BASE : MeasurementsSwitcher {
+class BASE : public MeasurementsSwitcher {
 public:
 	CPU_M cpu_m;
 	Memory_M memory_m;
@@ -42,7 +42,7 @@ public:
 	void render() override;
 };
 
-class CPU : MeasurementsSwitcher {
+class CPU : public MeasurementsSwitcher {
 public:
 	void preload() override;
 
