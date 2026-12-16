@@ -34,6 +34,7 @@ void BASE::preload()
 #pragma endregion 
 
 #pragma region Disk monitor
+
 	auto disksInfo = disk_m.disksInfo;
 
 	DiskTable.format().multi_byte_characters(true);
@@ -54,6 +55,7 @@ void BASE::preload()
 		DiskTable[DiskTable.size() - 1][2].format().font_background_color(tabulate::Color::red);
 		DiskTable[DiskTable.size() - 1][3].format().font_background_color(tabulate::Color::blue);
 	}
+
 #pragma endregion
 }
 
@@ -66,6 +68,7 @@ void BASE::render()
 
 void BASE::staticMeasurements() 
 {
+	// Memory
 	memory_m.RunMemoryMeasurements();
 	auto memoryLoad = memory_m.memoryLoad;
 	auto memoryMeasurements = memoryLoad->memory_measurement;
@@ -76,6 +79,18 @@ void BASE::staticMeasurements()
 	Color memoryLoadColor = Color::green;
 	GetColorOnLoad(memoryLoadColor, memoryLoad->memory_load);
 	MemoryTable[1][0].format().font_background_color(memoryLoadColor);
+
+	// Disk
+	disk_m.UpdateMeasurements();
+	auto disksInfo = disk_m.disksInfo;
+
+	for (int i = 0; i < disksInfo.size() - 1; i++) {
+		int row = i + 1;
+		DiskTable[row][0].set_text(disksInfo[i]->disk_name);
+		DiskTable[row][1].set_text(std::to_string(disksInfo[i]->total_free) + " " + disksInfo[i]->disk_measurement);
+		DiskTable[row][2].set_text(std::to_string(disksInfo[i]->total_used) + " " + disksInfo[i]->disk_measurement);
+		DiskTable[row][3].set_text(std::to_string(disksInfo[i]->total_size) + " " + disksInfo[i]->disk_measurement);
+	}
 }
 
 void BASE::preMeasurements()
@@ -119,6 +134,38 @@ void CPU::finalMeasurements()
 void CPU::render()
 {
 	cout << "CPU page" << endl;
+}
+
+#pragma endregion
+
+#pragma region GPU
+
+void GPU::preload()
+{
+	gpu_m.GetGPUsInfo();
+}
+
+void GPU::staticMeasurements()
+{
+}
+
+void GPU::preMeasurements()
+{
+}
+
+void GPU::finalMeasurements()
+{
+}
+
+void GPU::render()
+{
+	for (auto gpu : gpu_m.GPUs) {
+		cout << "Name: " << gpu.Name << endl;
+		cout << "LUID (H,L): " << gpu.LUID.HighPart << ", " << gpu.LUID.LowPart << endl;
+		cout << "Vendor: " << gpu_m.VENDORS.at(gpu.Vendor) << endl;
+		cout << "VRAM: " << gpu.VRAM << " MB" << endl;
+		cout << "Shared Ram: " << gpu.SharedRam << " MB" << endl;
+	}
 }
 
 #pragma endregion

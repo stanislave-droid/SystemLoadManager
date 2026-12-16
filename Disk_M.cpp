@@ -35,7 +35,7 @@ void Disk_M::GetDiskInfo()
 		auto info = std::make_shared<DiskInfo>();
 		ULARGE_INTEGER freeBytes, totalBytes, totalFreeBytes;
 
-		wstringToString(drive, info->disk_name);
+		Utils::wstringToString(drive, info->disk_name);
 
 		if (GetDiskFreeSpaceExW(drive.c_str(), &freeBytes, &totalBytes, &totalFreeBytes)) {
 			BytesToGB(totalBytes.QuadPart, info->total_size);
@@ -55,30 +55,15 @@ void Disk_M::BytesToGB(unsigned long long bytes, unsigned long long& gb)
 	gb = bytes / (1024ULL * 1024 * 1024);
 }
 
-void Disk_M::wstringToString(const std::wstring& wstr, std::string& str)
-{
-	
-	if (wstr.empty()) {
-		str.clear();
-		return;
-	}
-
-	int size = WideCharToMultiByte(CP_UTF8, 0, wstr.data(), static_cast<int>(wstr.size()), nullptr, 0, nullptr, nullptr);
-
-	if (size <= 0) {
-		str = "";
-	}
-
-	std::string s(size, '\0');
-
-	WideCharToMultiByte(CP_UTF8, 0, wstr.data(), static_cast<int>(wstr.size()), s.data(), size, nullptr, nullptr);
-
-	str = s;
-}
-
 Disk_M::Disk_M()
 {
 	auto diskInfo = this->disksInfo;
 	GetDiskCount();
+	GetDiskInfo();
+}
+
+void Disk_M::UpdateMeasurements()
+{
+	disksInfo.clear();
 	GetDiskInfo();
 }

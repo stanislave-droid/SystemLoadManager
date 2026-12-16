@@ -59,8 +59,9 @@ int main() {
 
 	BASE BASE_M;
 	CPU CPU_M;
+	GPU GPU_M;
 
-	array<MeasurementsSwitcher*, 4> MSArray = { &BASE_M, &CPU_M, &CPU_M, &CPU_M };
+	array<MeasurementsSwitcher*, 4> MSArray = { &BASE_M, &CPU_M, &GPU_M, &CPU_M };
 
 	for (const auto ms : MSArray) {
 		ms->preload();
@@ -82,7 +83,7 @@ int main() {
 
 		if (nav.currentMenu > MSArray.size() - 1 || nav.currentMenu < 0) {
 			cerr << "Invalid currentMenu value." << endl;
-			nav.currentMenu = 0;
+			nav.currentMenu = Navigation::MENU::BASE;
 			nav.updateNavigation();
 			Sleep(1000);
 		}
@@ -108,12 +109,15 @@ int main() {
 		cout << "SYSTEM RESOURCE MONITOR" << endl;
 		cout << nav.render() << endl;
 
-		switch ((Navigation::MENU)nav.currentMenu) {
+		switch (nav.currentMenu) {
 		case Navigation::MENU::BASE: 
 			BASE_M.render();
 			break;
 		case Navigation::MENU::CPU:
 			CPU_M.render();
+			break;
+		case Navigation::MENU::GPU:
+			GPU_M.render();
 			break;
 		default: 
 			cout << "This page doesn`t exist." << endl;

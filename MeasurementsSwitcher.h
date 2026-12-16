@@ -4,6 +4,7 @@
 #include "Memory_M.h"
 #include "CPU_M.h"
 #include "Disk_M.h"
+#include "GPU_M.h"
 #include "tabulate.hpp"
 
 using namespace tabulate;
@@ -12,13 +13,18 @@ using namespace std;
 class MeasurementsSwitcher
 {
 public:
-	virtual void preload() = 0;
+	/* Happens once at the start to preload all resources */
+	virtual void preload() = 0; 
 
-	virtual void staticMeasurements() = 0;
-	virtual void preMeasurements() = 0;
-	virtual void finalMeasurements()  = 0;
+	/* Every time at the beginning of the loop  */
+	virtual void staticMeasurements() = 0; 
+	/* Every time after static, before sleep */
+	virtual void preMeasurements() = 0; 
+	/* Every time after sleep */
+	virtual void finalMeasurements()  = 0; 
 
-	virtual void render() = 0;
+	/* Renders all acquired data */
+	virtual void render() = 0; 
 
 	virtual ~MeasurementsSwitcher() = default;
 };
@@ -53,3 +59,14 @@ public:
 	void render() override;
 };
 
+class GPU : public MeasurementsSwitcher {
+	GPU_M gpu_m;
+public:
+	void preload() override;
+
+	void staticMeasurements() override;
+	void preMeasurements() override;
+	void finalMeasurements() override;
+
+	void render() override;
+};

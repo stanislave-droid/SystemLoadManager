@@ -9,6 +9,10 @@
 - Detection of `VK_RIGHT` and `VK_LEFT` to switch navigation menu
 - New architecture for multiTab processing, using `switch` and new classes structure with abstract class `MeasurementsSwitcher` to make easier add new tabs or change previous, now to create new tab you can just create new class from abstract and fill up neaded functions + add new enum type and add this new tab to the switches.
 - Added new function to the `Navigation` called `updateNavigation` to easier update the values
+- New namespace `Utils` for helper functions
+- Added `GPU` tab in navigation with basic logic to get GPU info
+- Added file `GUIDE.md` to have some useful information about the project and how to work with some features, for example about the steps to add new navigation tabs to the project
+- To file `utils` added 2 helper functions: `WcharToString` and `ToMB`.
 
 ### updated
 
@@ -16,6 +20,11 @@
 - Added `bool isChanging` to the function `changeStateOnKey` and rewrote it to be safier and more efficient. That variable changes from the main file after render is complete
 - Updated readme, added `MeasurementsSwitcher` class description
 - The way in main file uses `MeasurementsSwitcher` classes, from `switch` to the `std::array` and direct access, except rendering for better flexibility
+- Function `wstringToString` transported to the new namespace `Utils`
+- Now each cycle update the disks space number
+- Switched from `enum class` to basic `enum` in `Navigation.h`
+- Updated `README.md`, added description about `GPU` class and `utils` file
+- Added description to abstract class's functions in the `MeasurementsSwitcher`
 
 ### fixed
 

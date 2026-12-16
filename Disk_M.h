@@ -3,7 +3,7 @@
 #include <vector>
 #include <Windows.h>
 #include <iostream>
-#include <codecvt>
+#include "utils.h"
 
 class Disk_M
 {
@@ -21,10 +21,10 @@ private:
 	void GetDiskCount();
 	void GetDiskInfo();
 	void BytesToGB(unsigned long long bytes, unsigned long long& gb);
-	void wstringToString(const std::wstring& wstr, std::string& str);
 public:
 	std::vector<std::shared_ptr<DiskInfo>> disksInfo;
 	std::vector<std::wstring> drives;
 	Disk_M();
+	void UpdateMeasurements();
 };
 

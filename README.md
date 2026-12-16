@@ -26,10 +26,12 @@
 ```
 /
 ├──CPU_M                   # CPU monitor class, gets info about CPU
+├──GPU_M                   # GPU monitor class, gets info about GPU
 ├──Memory_M                # Memory monitor class, gets info about ram usage
 ├──Disk_M                  # Disk monitor class, gets info about disk fulfield
 ├──Navigation              # Navigation class for nav bar with tab switching mechanism
 ├──MeasurementsSwitcher    # MeasurementsSwitcher classes to control multi tab measurements
+├──Utils                   # Some useful and helper functions
 ├──main                    # Main startup file
 ├──tabulate                # Open source library for tables in the console
 ```
@@ -41,6 +43,7 @@
 | CPU      | CPU load, Cores, Threads, Base speed       |
 | Memory   | Memory Load, Free, Total                   |
 | Disk     | Each disk name, Free space, Used and Total |
+| GPU      | Name, LUID, Vendor, VRAM, Shared RAM       |
 
 ### Developers
 

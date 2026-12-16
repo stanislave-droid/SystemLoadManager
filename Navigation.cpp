@@ -13,7 +13,7 @@ Navigation::Navigation()
 	NavigationTable.add_row(tabulate::Table::Row_t(MENUS.begin(), MENUS.end()));
 
 	NavigationTable.format().font_align(tabulate::FontAlign::center);
-	NavigationTable[0][(int)currentMenu].format().font_background_color(tabulate::Color::blue);
+	NavigationTable[0][currentMenu].format().font_background_color(tabulate::Color::blue);
 }
 
 void Navigation::changeStateOnKey(Key key)

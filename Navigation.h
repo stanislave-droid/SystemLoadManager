@@ -7,13 +7,14 @@
 class Navigation
 {
 private:
-	const std::vector<std::string> MENUS = { "BASE" ,"CPU", "MEMORY", "DISK" };
+	const std::vector<std::string> MENUS = { "BASE" ,"CPU", "GPU", "MEMORY", "DISK" };
 	tabulate::Table NavigationTable;
 
 public:
-	enum class MENU {
+	enum MENU {
 		BASE,
 		CPU,
+		GPU,
 		MEMORY,
 		DISK
 	};
@@ -22,7 +23,7 @@ public:
 		LEFT
 	};
 
-	int currentMenu = (int)MENU::BASE;
+	int currentMenu = MENU::BASE;
 	bool isChanging = false;
 
 	Navigation();
