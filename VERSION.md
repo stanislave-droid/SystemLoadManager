@@ -13,6 +13,7 @@
 - Added `GPU` tab in navigation with basic logic to get GPU info
 - Added file `GUIDE.md` to have some useful information about the project and how to work with some features, for example about the steps to add new navigation tabs to the project
 - To file `utils` added 2 helper functions: `WcharToString` and `ToMB`.
+- Functions to get GPU load: private: `SetNewGPUDesc` - sets almost all fields in GPU struct; `GetFactory` - helper function to get relevant `factory4` from DXGI; `FormatLUIDForPDH` - just creates formated str for PDH query; `RunGPUFirstMeasurements` and `RunGPUSecondMeasurements` to get load of GPU; `GetGPULoad` - calculates GPU load from 2 previous measurements;
 
 ### updated
 
@@ -25,6 +26,8 @@
 - Switched from `enum class` to basic `enum` in `Navigation.h`
 - Updated `README.md`, added description about `GPU` class and `utils` file
 - Added description to abstract class's functions in the `MeasurementsSwitcher`
+- Transported function `DoubleToString` from `CPU_M` to `utils`
+- In `GPU` class from `MeasurementsSwitcher` updated functions to get all necessary data for GPU
 
 ### fixed
 

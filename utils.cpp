@@ -40,4 +40,13 @@ namespace Utils {
 	{
 		return value / 1024.0 / 1024.0;
 	}
+
+	std::string DoubleToString(double value, int precision)
+	{
+		std::ostringstream stream;
+
+		stream << std::fixed << std::setprecision(precision) << value;
+
+		return stream.str();
+	}
 }

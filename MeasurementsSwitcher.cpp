@@ -15,10 +15,10 @@ void BASE::preload()
 
 	CPUTable.add_row({ "CPU load", "CPU Cores", "Available Threads", "CPU Base Speed" });
 	CPUTable.add_row({
-		CPU_M::DoubleToString(cpuLoad->cpu_load) + "%",
+		DoubleToString(cpuLoad->cpu_load) + "%",
 		std::to_string(cpuLoad->cpu_cores),
 		std::to_string(cpuLoad->availableThreads),
-		CPU_M::DoubleToString(cpuLoad->cpu_base_speed) + "Ghz"
+		DoubleToString(cpuLoad->cpu_base_speed) + "Ghz"
 		});
 #pragma endregion
 
@@ -103,7 +103,7 @@ void BASE::finalMeasurements()
 	auto cpuLoad = cpu_m.cpuLoad;
 
 	cpu_m.RunSecondMeasurements();
-	CPUTable[1][0].set_text(CPU_M::DoubleToString(cpuLoad->cpu_load) + "%");
+	CPUTable[1][0].set_text(DoubleToString(cpuLoad->cpu_load) + "%");
 
 	Color cpuLoadColor = Color::green;
 	GetColorOnLoad(cpuLoadColor, cpuLoad->cpu_load);
@@ -142,19 +142,27 @@ void CPU::render()
 
 void GPU::preload()
 {
-	gpu_m.GetGPUsInfo();
+
 }
 
 void GPU::staticMeasurements()
 {
+	gpu_m.GetGPUsInfo();
 }
 
 void GPU::preMeasurements()
 {
+	for (auto& gpu : gpu_m.GPUs) {
+		gpu_m.RunGPUFirstMeasurements(gpu);
+	}
 }
 
 void GPU::finalMeasurements()
 {
+	for (auto& gpu : gpu_m.GPUs) {
+		gpu_m.RunGPUSecondMeasurements(gpu);
+		gpu_m.GetGPULoad(gpu);
+	}
 }
 
 void GPU::render()
@@ -165,6 +173,7 @@ void GPU::render()
 		cout << "Vendor: " << gpu_m.VENDORS.at(gpu.Vendor) << endl;
 		cout << "VRAM: " << gpu.VRAM << " MB" << endl;
 		cout << "Shared Ram: " << gpu.SharedRam << " MB" << endl;
+		cout << "GPU load: " << DoubleToString(gpu.Load) << "%" << endl;
 	}
 }
 
