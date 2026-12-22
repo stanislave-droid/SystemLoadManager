@@ -12,6 +12,7 @@
 <p>All that information is written in the console in a table view, and some of this info shows certain colors depending on its state.</p>
 <p>For smooth re-rendering of values, a console handler was used.</p>
 <p>You can move through the pages using the keyboard arrows (Left and Right).</p>
+<p>On the GPU page, identify your card`s Vendor by the color of its name: GREEN - NVIDIA, RED - AMD and BLUE - INTEL.</p>
 
 ### Tech Stack
 
