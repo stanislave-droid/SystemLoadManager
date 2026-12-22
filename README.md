@@ -11,6 +11,7 @@
    For disks: the program scans your computer for available drives and gets their name, free, used and total space.</p>
 <p>All that information is written in the console in a table view, and some of this info shows certain colors depending on its state.</p>
 <p>For smooth re-rendering of values, a console handler was used.</p>
+<p>You can move through the pages using the keyboard arrows (Left and Right).</p>
 
 ### Tech Stack
 
@@ -38,12 +39,12 @@
 
 ### Delivered Info
 
-| Category | Info                                       |
-| -------- | ------------------------------------------ |
-| CPU      | CPU load, Cores, Threads, Base speed       |
-| Memory   | Memory Load, Free, Total                   |
-| Disk     | Each disk name, Free space, Used and Total |
-| GPU      | Name, LUID, Vendor, VRAM, Shared RAM       |
+| Category | Info                                                             |
+| -------- | ---------------------------------------------------------------- |
+| CPU      | CPU load, Cores, Threads, Base speed                             |
+| Memory   | Memory Load, Free, Total                                         |
+| Disk     | Each disk name, Free space, Used and Total                       |
+| GPU      | Name, LUID, Vendor, VRAM, Used VRAM, VRAM Load, Shared RAM       |
 
 ### Developers
 
@@ -51,9 +52,14 @@
 
 <h1>Show case:</h1>
 
-### Main view:
+# Show Case:
 
-<img width="566" height="396" alt="image" src="https://github.com/user-attachments/assets/b318266f-a7bf-40db-9a61-3d5a202998c6" />
+## `BASE` page
+<img width="579" height="479" alt="image" src="https://github.com/user-attachments/assets/d17208c2-38b1-43d0-9cd5-35931af3f5f2" />
+
+## `GPU` page
+<img width="524" height="337" alt="image" src="https://github.com/user-attachments/assets/730af9b2-8119-40da-a99e-959eb3424ba8" />
+
 
 ### Colors State depending on load
 
