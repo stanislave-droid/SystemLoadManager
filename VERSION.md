@@ -4,6 +4,12 @@
 
 ### added
 
+# v2.0 - Big Update
+
+## 22.12.2026
+
+### added
+
 - New class `Navigation` for navigation menu with 2 functions: `changeStateOnKey` to change menu on pressed key and `render` to return fully created table.
 - Console out of navigation menus table
 - Detection of `VK_RIGHT` and `VK_LEFT` to switch navigation menu
@@ -30,6 +36,8 @@
 - Transported function `DoubleToString` from `CPU_M` to `utils`
 - In `GPU` class from `MeasurementsSwitcher` updated functions to get all necessary data for GPU
 - Updated GPU page to show VRAM usage info and deleted console out for LUID
+- Updated `GPU` page, now uses `tabulate` to show information in table view
+- Changed a little function `GetColorOnLoad` in `MeasurementsSwitcher`, transfered into the class and changed return type to `tabulate::Color`
 
 ### fixed
 

@@ -12,6 +12,8 @@ using namespace std;
 
 class MeasurementsSwitcher
 {
+protected:
+	tabulate::Color GetColorOnLoad(double value);
 public:
 	/* Happens once at the start to preload all resources */
 	virtual void preload() = 0; 
@@ -60,7 +62,14 @@ public:
 };
 
 class GPU : public MeasurementsSwitcher {
+	struct GPU_Table {
+		Table Main;
+		Table Info;
+	};
+
 	GPU_M gpu_m;
+	vector <GPU_Table> GPU_Tables;
+	tabulate::Color GetGPUNameColor(GPU_M::GPUType type);
 public:
 	void preload() override;
 

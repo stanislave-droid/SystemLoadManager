@@ -45,6 +45,7 @@ void ClearConsole() {
 }
 
 int main() {
+
 	std::cout << "Hello world" << std::endl;
 	cout << "My name is Drochak Stanislav." << endl;
 	cout << "It`s my coursework for Software Engineering." << endl;

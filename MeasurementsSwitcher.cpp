@@ -1,9 +1,9 @@
 #include "MeasurementsSwitcher.h"
 
-void GetColorOnLoad(Color& color, double value) {
-	if (value > 70) color = Color::red;
-	else if (value < 70 && value > 30) color = Color::yellow;
-	else color = Color::green;
+tabulate::Color MeasurementsSwitcher::GetColorOnLoad( double value) {
+	if (value > 70) return Color::red;
+	else if (value < 70 && value > 30) return Color::yellow;
+	else return Color::green;
 }
 
 #pragma region BASE
@@ -76,9 +76,7 @@ void BASE::staticMeasurements()
 	MemoryTable[1][1].set_text(std::to_string(memoryLoad->memory_free) + memoryMeasurements);
 	MemoryTable[1][2].set_text(std::to_string(memoryLoad->memory_total) + memoryMeasurements);
 
-	Color memoryLoadColor = Color::green;
-	GetColorOnLoad(memoryLoadColor, memoryLoad->memory_load);
-	MemoryTable[1][0].format().font_background_color(memoryLoadColor);
+	MemoryTable[1][0].format().font_background_color(GetColorOnLoad(memoryLoad->memory_load));
 
 	// Disk
 	disk_m.UpdateMeasurements();
@@ -105,9 +103,7 @@ void BASE::finalMeasurements()
 	cpu_m.RunSecondMeasurements();
 	CPUTable[1][0].set_text(DoubleToString(cpuLoad->cpu_load) + "%");
 
-	Color cpuLoadColor = Color::green;
-	GetColorOnLoad(cpuLoadColor, cpuLoad->cpu_load);
-	CPUTable[1][0].format().font_background_color(cpuLoadColor);
+	CPUTable[1][0].format().font_background_color(GetColorOnLoad(cpuLoad->cpu_load));
 }
 
 #pragma endregion
@@ -140,6 +136,20 @@ void CPU::render()
 
 #pragma region GPU
 
+tabulate::Color GPU::GetGPUNameColor(GPU_M::GPUType type)
+{
+	switch (type) {
+	case GPU_M::NVIDIA:
+		return tabulate::Color::green;
+	case GPU_M::AMD:
+		return tabulate::Color::red;
+	case GPU_M::INTEL:
+		return tabulate::Color::blue;
+	default:
+		return tabulate::Color::black;
+	}
+}
+
 void GPU::preload()
 {
 
@@ -151,6 +161,41 @@ void GPU::staticMeasurements()
 	for (auto& gpu : gpu_m.GPUs) {
 		gpu_m.GetGPUVRAMLoad(gpu);
 	}
+
+	GPU_Tables.clear();
+	
+	for (const auto& gpu : gpu_m.GPUs) {
+		Table gpu_table;
+
+		gpu_table.add_row({ gpu.Name });
+		gpu_table.format().font_align(tabulate::FontAlign::center);
+		gpu_table[0].format().font_background_color(GetGPUNameColor(gpu.Vendor))
+			.padding_right(1).padding_left(1).font_style({tabulate::FontStyle::bold});
+
+		Table gpu_info;
+
+		gpu_info.add_row({ "Load", "VRAM Load", "VRAM Usage", "Shared Ram" });
+
+		gpu_info.add_row({
+			DoubleToString(gpu.Load) + "%",
+			DoubleToString(gpu.VRAMLoad) + "%",
+			DoubleToString(gpu.UsedVRAM) + "/" + DoubleToString(gpu.VRAM) + "MB",
+			DoubleToString(gpu.SharedRam) + "MB"
+			});
+
+		gpu_info.format().padding(1);
+		gpu_info[1][0].format().font_background_color(GetColorOnLoad(gpu.Load));
+		gpu_info[1][1].format().font_background_color(GetColorOnLoad(gpu.VRAMLoad));
+
+		for (int row = 0; row < gpu_info.size(); row++) {
+			for (int cell = 0; cell < gpu_info.row(1).size(); cell++) {
+				gpu_info[row][cell].format().font_align(tabulate::FontAlign::center);
+			}
+		}
+
+		GPU_Tables.push_back({ gpu_table, gpu_info });
+	}
+
 }
 
 void GPU::preMeasurements()
@@ -166,18 +211,22 @@ void GPU::finalMeasurements()
 		gpu_m.RunGPUSecondMeasurements(gpu);
 		gpu_m.GetGPULoad(gpu);
 	}
+	for (int i = 0; i < GPU_Tables.size(); i++) {
+		GPU_Tables[i].Info[1][0].set_text(DoubleToString(gpu_m.GPUs[i].Load) + "%");
+		GPU_Tables[i].Info[1][1].set_text(DoubleToString(gpu_m.GPUs[i].VRAMLoad) + "%");
+		GPU_Tables[i].Info[1][2].set_text(DoubleToString(gpu_m.GPUs[i].UsedVRAM) + "/" + DoubleToString(gpu_m.GPUs[i].VRAM) + "MB");
+
+		GPU_Tables[i].Info[1][0].format().font_background_color(GetColorOnLoad(gpu_m.GPUs[i].Load));
+		GPU_Tables[i].Info[1][1].format().font_background_color(GetColorOnLoad(gpu_m.GPUs[i].VRAMLoad));
+
+		GPU_Tables[i].Main.add_row({ GPU_Tables[i].Info });
+	}
 }
 
 void GPU::render()
 {
-	for (auto gpu : gpu_m.GPUs) {
-		cout << "Name: " << gpu.Name << endl;
-		cout << "Vendor: " << gpu_m.VENDORS.at(gpu.Vendor) << endl;
-		cout << "VRAM: " << gpu.VRAM << " MB" << endl;
-		cout << "Used VRAM: " << gpu.UsedVRAM << "MB" << endl;
-		cout << "VRAM load: " << DoubleToString(gpu.VRAMLoad) << "%" << endl;
-		cout << "Shared Ram: " << gpu.SharedRam << " MB" << endl;
-		cout << "GPU load: " << DoubleToString(gpu.Load) << "%" << endl;
+	for (auto gpuTable : GPU_Tables) {
+		cout << gpuTable.Main << endl;
 	}
 }
 
