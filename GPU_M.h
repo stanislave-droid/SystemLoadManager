@@ -35,6 +35,8 @@ public: // Structures and constant variables
 		GPUType Vendor = NVIDIA;
 		LUID LUID{ 0,0 };
 		double VRAM = 0.0;
+		double UsedVRAM = 0.0;
+		double VRAMLoad = 0.0;
 		double SharedRam = 0.0;
 		double Load = 0.0;
 		PDH_HQUERY query = nullptr;
@@ -46,12 +48,14 @@ private:
 	IDXGIFactory4* GetFactory();
 	void LoadGPUS();
 	wstring FormatLUIDForPDH(LUID luid);
+	wstring FindGPUMemoryInstance(GPU& gpu);
 public:
 	vector<GPU> GPUs;
 
 	ComPtr<IDXGIFactory4> Factory4;
 
 	void GetGPUsInfo();
+	void GetGPUVRAMLoad(GPU& gpu);
 	void RunGPUFirstMeasurements(GPU& gpu);
 	void RunGPUSecondMeasurements(GPU& gpu);
 	void GetGPULoad(GPU& gpu);

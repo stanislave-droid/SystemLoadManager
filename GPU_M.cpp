@@ -82,10 +82,80 @@ wstring GPU_M::FormatLUIDForPDH(LUID luid)
 	return buffer;
 }
 
+wstring GPU_M::FindGPUMemoryInstance(GPU& gpu)
+{
+	DWORD counterListSize = 0;
+	DWORD instanceListSize = 0;
+
+	PdhEnumObjectItemsW(nullptr, nullptr, L"GPU Adapter Memory",
+		nullptr, &counterListSize,
+		nullptr, &instanceListSize,
+		PERF_DETAIL_WIZARD, 0 
+		);
+
+	if (instanceListSize == 0) return L"";
+
+	vector<wchar_t> instances(instanceListSize);
+	vector<wchar_t> counters(counterListSize);
+
+	if (PdhEnumObjectItemsW(nullptr, nullptr, L"GPU Adapter Memory",
+		counters.data(), &counterListSize,
+		instances.data(), &instanceListSize,
+		PERF_DETAIL_WIZARD, 0) != ERROR_SUCCESS) {
+		return L"";
+	}
+
+	wstring targetSubStr = FormatLUIDForPDH(gpu.LUID);
+
+	for (const wchar_t* instan = instances.data(); instan != L"\0"; instan += wcslen(instan) + 1) {
+		wstring name(instan);
+		if (name.find(targetSubStr) != wstring::npos) {
+			return name;
+		}
+	}
+
+	return L"";
+}
+
 void GPU_M::GetGPUsInfo()
 {
 	GPUs.clear();
 	LoadGPUS();
+}
+
+void GPU_M::GetGPUVRAMLoad(GPU& gpu)
+{
+	wstring instance = FindGPUMemoryInstance(gpu);
+	if (instance.empty()) {
+		gpu.VRAMLoad = 0.0;
+		return;
+	}
+
+	if (PdhOpenQueryW(nullptr, 0, &gpu.query) != ERROR_SUCCESS) {
+		gpu.VRAMLoad = 0.0;
+		return;
+	}
+
+	wchar_t counterPath[512];
+	swprintf_s(counterPath, L"\\GPU Adapter Memory(%s)\\Dedicated Usage", instance.c_str());
+
+	if (PdhAddCounterW(gpu.query, counterPath, 0, &gpu.counter) != ERROR_SUCCESS) {
+		PdhCloseQuery(gpu.query);
+		gpu.VRAMLoad = 0.0;
+		return;
+	}
+
+	PdhCollectQueryData(gpu.query);
+
+	PDH_FMT_COUNTERVALUE value;
+
+	if (PdhGetFormattedCounterValue(gpu.counter, PDH_FMT_LARGE, nullptr, &value) == ERROR_SUCCESS) {
+		gpu.UsedVRAM = ToMB(static_cast<double>(value.largeValue));
+	}
+
+	gpu.VRAMLoad = min((gpu.UsedVRAM / gpu.VRAM) * 100.0, 100.0);
+
+	PdhCloseQuery(gpu.query);
 }
 
 void GPU_M::RunGPUFirstMeasurements(GPU& gpu)

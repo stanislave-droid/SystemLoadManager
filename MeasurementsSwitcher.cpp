@@ -148,6 +148,9 @@ void GPU::preload()
 void GPU::staticMeasurements()
 {
 	gpu_m.GetGPUsInfo();
+	for (auto& gpu : gpu_m.GPUs) {
+		gpu_m.GetGPUVRAMLoad(gpu);
+	}
 }
 
 void GPU::preMeasurements()
@@ -169,9 +172,10 @@ void GPU::render()
 {
 	for (auto gpu : gpu_m.GPUs) {
 		cout << "Name: " << gpu.Name << endl;
-		cout << "LUID (H,L): " << gpu.LUID.HighPart << ", " << gpu.LUID.LowPart << endl;
 		cout << "Vendor: " << gpu_m.VENDORS.at(gpu.Vendor) << endl;
 		cout << "VRAM: " << gpu.VRAM << " MB" << endl;
+		cout << "Used VRAM: " << gpu.UsedVRAM << "MB" << endl;
+		cout << "VRAM load: " << DoubleToString(gpu.VRAMLoad) << "%" << endl;
 		cout << "Shared Ram: " << gpu.SharedRam << " MB" << endl;
 		cout << "GPU load: " << DoubleToString(gpu.Load) << "%" << endl;
 	}
